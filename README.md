@@ -1,6 +1,28 @@
 # ArtigoSQL_17062026
 
-Boas Práticas para Consultas SQL
+### Entendendo o SQL Internals
+O mecanismo de banco de dados possui um componente chamado Query Optimizer, responsável por encontrar o melhor caminho para executar uma consulta.
+Por exemplo:
+
+SELECT cliente,
+       SUM(valor) AS total_vendas
+FROM vendas
+WHERE data_venda >= '2024-01-01'
+GROUP BY cliente
+ORDER BY total_vendas DESC;
+
+Dependendo da estrutura da tabela, índices existentes e volume de dados, o banco poderá:
+. Fazer Table Scan
+. Fazer Index Scan
+. Fazer Index Seek
+. Utilizar processamento paralelo
+. Criar tabelas temporárias em memória
+. Utilizar operações Hash ou Merge
+
+A escolha errada pode transformar uma consulta de milissegundos em minutos.
+
+
+## Boas Práticas para Consultas SQL
 
 ### Evite SELECT *
 Utilize apenas as colunas necessárias.
